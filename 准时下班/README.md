@@ -1,12 +1,21 @@
 # 小毛的准时下班 · The 18:00 Escape Club
 
-当前版本 **1.5.0 / V6 夕照撤离**。主角叫**小毛**，外形与深蓝职业制服保留。她要避开老板与同事的纠缠，完成收尾，在18:00准时下班。
+当前版本 **1.5.1 / V6.1 夕照撤离**。主角叫**小毛**，外形与深蓝职业制服保留。她要避开老板与同事的纠缠，完成收尾，在18:00准时下班。
 
 **[坐班掩护效果](artifacts/v5/index.html)** · **[V5修改说明](TYPING_V5.md)** · **[打开游戏](index.html)** · **[新场景、包款与掩护展示](artifacts/v4/index.html)** · **[改动统筹与素材提示词](GAMEPLAY_V4.md)**
 
+## V6.1 · 2026-12-20 人物显示修复
+
+[在 gitanamo 正式站游玩](https://xiaomao-1800-v6.netlify.app/)
+
+- 原版在动作图片还没下载时跳过绘制。现在角色图集和办公室背景解码完成后才开始计时。准备期间可以选包，点击开始后会自动进入。若加载失败可点击重试。
+- `index.html` 第 282–370 行的 `loadCast`、`prepareScene` 负责图片准备。图集不可用时从原有分帧加载，整组步态可用后再切换。缺帧时保留站姿，角色仍可移动。第 575–658 行的 `paintFrame` 调用、脚下光圈和头顶箭头便于跟踪小毛。调整浏览器尺寸时避免重复清空画布。
+- `assets/actors-v61.webp` 将 35 帧按行排列成 6×6 格，单格 216×288。更换动作后用安装了 sharp 的 Node 运行 `node tools/pack-actors.cjs`，如调整顺序须同步修改 `loadCast`。原始 WebP 为断图备用，不要删除。
+- 在有 Playwright 的环境运行 `node tools/test-visibility.cjs` 可测延迟加载和断图。设置 `BROWSER_PATH` 选择 Chromium，设置 `GAME_URL` 测线上正常加载。测试记录每帧绘制调用，覆盖移动、转向、闪身、回座与起身。手机为 Chromium 模拟，未在 iPhone 实机验证。
+
 ## V6 · 夕照撤离
 
-[在线玩](https://xiaomao-1800-escape.netlify.app/) · [本地打开](index.html) · [改版前的本地 V5](versions/v5-before-sunset/index.html)
+[在线玩](https://xiaomao-1800-v6.netlify.app/) · [本地打开](index.html) · [改版前的本地 V5](versions/v5-before-sunset/index.html)
 
 - 首页使用小毛、何总、需求同事三张原角色立绘作为参考，用 ImageGen 新绘追逐海报，压缩为 WebP。选包、难度与成绩在开局前展示。海报是固定插画，局内包款随选择变化。
 - 开局后顶部显示下一步目标。第 32 秒小林要周报模板，第 94 秒何总要方案。9 秒内点回复可降低 15 点纠缠，错过无罚。
